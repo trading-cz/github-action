@@ -1,0 +1,22 @@
+name: Check Workflow Refs
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check out the checker
+        uses: actions/checkout@v5
+        with:
+          repository: trading-cz/github-action
+          path: gha-tooling
+      - name: Check cross-repo workflow references
+        run: python gha-tooling/scripts/check_workflow_refs.py .
+        env:
+          GH_TOKEN: ${{ github.token }}
