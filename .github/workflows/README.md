@@ -204,6 +204,32 @@ This workflow runs automaticallyno configuration needed in calling repos.
 
 ---
 
+### 5. `check-workflow-refs.yml` Repository Gate
+
+Verifies that every cross-repo reusable workflow reference
+(`uses: trading-cz/<repo>/.github/workflows/<file>@<ref>`) resolves on GitHub.
+Fails the PR on broken references; unverifiable references (private target
+without a read token) also fail — a reference the gate cannot verify must not pass.
+
+**Usage in calling repos:**
+
+```yaml
+# .github/workflows/repo-gates.yml
+name: Repo Gates
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  workflow-refs:
+    uses: trading-cz/github-action/.github/workflows/check-workflow-refs.yml@main
+```
+
+**Implementation:** `scripts/check_workflow_refs.py` (standard library only),
+self-tested in `test/test_check_workflow_refs.py`.
+
+---
+
 ## Integration Examples
 
 ### ingestion-alpaca
