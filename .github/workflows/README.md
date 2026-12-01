@@ -33,7 +33,7 @@ jobs:
 **Inputs:**
 
 | Input | Type | Default | Description |
-|-------|------|---------|-------------|
+| ------- | ------ | --------- | ------------- |
 | `python-version` | string | `3.12` | Python version (e.g., `3.12`, `3.11`) |
 | `test-dir` | string | `tests` | Directory containing test files |
 | `install-project` | boolean | `true` | Install the repository package and development dependencies |
@@ -93,16 +93,16 @@ jobs:
 **Inputs:**
 
 | Input | Type | Default | Required | Description |
-|-------|------|---------|----------|-------------|
-| `python-version` | string | `3.12` |  | Python version |
-| `dockerfile-path` | string | `Dockerfile` |  | Path to Dockerfile |
-| `registry` | string | `ghcr.io` |  | Container registry |
-| `image-name` | string |  |  | Image name (e.g., `owner/repo`) |
+| ------- | ------ | --------- | ---------- | ------------- |
+| `python-version` | string | `3.12` | | Python version |
+| `dockerfile-path` | string | `Dockerfile` | | Path to Dockerfile |
+| `registry` | string | `ghcr.io` | | Container registry |
+| `image-name` | string | | | Image name (e.g., `owner/repo`) |
 
 **Outputs:**
 
 | Output | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `version` | Docker image version tag (extracted from git tag) |
 | `digest` | Docker image digest |
 
@@ -154,14 +154,14 @@ jobs:
 **Inputs:**
 
 | Input | Type | Default | Description |
-|-------|------|---------|-------------|
+| ------- | ------ | --------- | ------------- |
 | `python-version` | string | `3.12` | Python version |
 | `pyproject-path` | string | `pyproject.toml` | Path to pyproject.toml |
 
 **Outputs:**
 
 | Output | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `version` | Package version (extracted from git tag) |
 
 **Jobs:**
@@ -187,12 +187,14 @@ Runs on all PRs and pushes to main.
 **Configuration:** `.mega-linter.yml` + `.github/actionlint.yaml`
 
 **Linters Enabled:**
+
 - **Python:** Pylint, Black, Mypy, Ruff
 - **YAML:** Prettier
 - **Markdown:** MarkdownLint
 - **GitHub Actions:** ActionLint
 
 **Features:**
+
 - Auto-fixes applicable issues
 - Auto-commits fixes back to branch/PR
 - Posts results in PR comments
