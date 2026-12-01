@@ -1,0 +1,26 @@
+name: sync-constraints
+description: Sync project constraints and Python version, then open a pull request.
+inputs:
+  token: { required: true }
+  uv-version: { default: "0.13.10" }
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v6
+      with:
+        version: ${{ inputs.uv-version }}
+    - shell: bash
+      run: |
+        uv run --script "${{ github.action_path }}/sync_constraints.py"
+        git --no-pager diff -- pyproject.toml .python-version
+        uv lock
+    - uses: peter-evans/create-pull-request@v7
+      with:
+        token: ${{ inputs.token }}
+        branch: chore/sync-constraints
+        title: "chore: sync constraints and python version"
+        commit-message: "chore: sync constraints and python version"
+        add-paths: |
+          pyproject.toml
+          uv.lock
+          .python-version
